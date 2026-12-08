@@ -1,4 +1,4 @@
-# Privacy-First Self-Hosted Bilibili Frontend (MikuInvidious + UAC-MMR)
+# SuperMikuinvidious — Privacy-First Self-Hosted Bilibili Frontend (UAC-MMR)
 
 English | [简体中文](README.md)
 

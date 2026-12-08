@@ -1,4 +1,4 @@
-# Bilibili 隐私优先自托管网页端（MikuInvidious + UAC-MMR 本地 AI 推荐）
+# SuperMikuinvidious — Bilibili 隐私优先自托管网页端（UAC-MMR 本地 AI 推荐）
 
 [English](README_EN.md) | 简体中文
 
