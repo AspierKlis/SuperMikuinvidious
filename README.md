@@ -32,11 +32,14 @@
 
 ## 三、快速部署
 
+### 0. 前置条件
+- 已安装 **Docker** 与 **Docker Compose**，且部署机可正常拉取 Docker Hub 镜像与 PyPI 依赖；
+- **可选 Ollama**：如需启用语义向量匹配，请确保 `OLLAMA_EMBED_URL` 指向运行中的 Ollama 服务并已拉取 `qwen3-embedding:0.6b`；未部署 Ollama 时系统会自动降级关闭向量打分，主站与基础推荐仍可正常运行。
+
 ### 1. 修改配置占位符
 部署前请编辑 [`compose.yml`](compose.yml) 与 [`Caddyfile`](Caddyfile)：
 - 将 `QUART_SECRET_KEY`、`SITE_ACCESS_PASSWORD` 中的 `changeme_*` 占位符替换为强随机字符串与实际访问密码；
 - 将 `SITE_URL`（`bilibili.example.com`）替换为实际域名或局域网访问地址；
-- 如需接入本地语义向量模型，确保 `OLLAMA_EMBED_URL` 指向运行中的 Ollama 服务并已拉取 `qwen3-embedding:0.6b`；
 - 如需代理或使用 B 站 Cookie，可在环境变量中按需填写 `HTTP_PROXY` / `HTTPS_PROXY` 或 `SESSDATA` 等字段（默认无登录态即可使用）。
 
 ### 2. 启动服务
@@ -44,6 +47,12 @@
 ```bash
 docker compose up -d --build
 ```
+
+> 国内网络构建 `vw_service` 时，如需使用清华 PyPI 镜像加速，可执行：
+> ```bash
+> docker compose build --build-arg PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
+> docker compose up -d
+> ```
 
 启动后默认通过 `http://localhost:8089` 访问，持久化数据保存在 `./data` 目录以及 `img_cache`、`caddy_data` 命名卷中。
 

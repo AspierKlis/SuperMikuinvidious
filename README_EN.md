@@ -32,11 +32,14 @@ A **standalone, privacy-first self-hosted web frontend for Bilibili** (4-contain
 
 ## 3. Quick Start
 
+### 0. Prerequisites
+- **Docker** and **Docker Compose** installed with access to Docker Hub and PyPI;
+- **Optional Ollama**: To enable local semantic embeddings, point `OLLAMA_EMBED_URL` to a running Ollama instance with `qwen3-embedding:0.6b` pulled. If Ollama is not deployed, the ranker gracefully disables semantic vector scoring while the frontend and baseline recommendations continue to work.
+
 ### 1. Configure Placeholders
 Edit [`compose.yml`](compose.yml) and [`Caddyfile`](Caddyfile) before launching:
 - Replace `changeme_*` placeholders in `QUART_SECRET_KEY` and `SITE_ACCESS_PASSWORD` with strong secrets;
 - Update `SITE_URL` (`bilibili.example.com`) to match your domain or LAN address;
-- To enable local semantic embeddings, point `OLLAMA_EMBED_URL` to a running Ollama instance with `qwen3-embedding:0.6b` pulled;
 - Optionally configure `HTTP_PROXY` / `HTTPS_PROXY` or Bilibili cookies if needed (anonymous mode works out of the box).
 
 ### 2. Launch
@@ -44,6 +47,12 @@ Edit [`compose.yml`](compose.yml) and [`Caddyfile`](Caddyfile) before launching:
 ```bash
 docker compose up -d --build
 ```
+
+> To use a custom PyPI mirror (e.g., Tsinghua mirror in mainland China) when building `vw_service`:
+> ```bash
+> docker compose build --build-arg PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
+> docker compose up -d
+> ```
 
 Access the frontend at `http://localhost:8089`. Persistent state is stored in `./data` and the `img_cache` / `caddy_data` volumes.
 
