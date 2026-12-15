@@ -1,4 +1,4 @@
-FROM astral/uv:0.13.8-python3.15-alpine@sha256:8d2c75bbf0f4155bc2a4ae2297bcd33bea4e775fd68ca21d6c38c1220b720735
+FROM astral/uv:0.13.15-python3.15-alpine@sha256:e86c786ee5b4a5bd8ef9e1434a2b9557f339a18613c14f6a524eaa53357b40dc
 LABEL org.opencontainers.image.source=https://github.com/apicalshark/mikuinvidious
 
 WORKDIR /app
